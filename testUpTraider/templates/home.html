@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<h1>Главная страница</h1>
+<p>Добро пожаловать на главную страницу.</p>
+<p>Текущий URL: {{ request.path }}</p>
+{% endblock %}

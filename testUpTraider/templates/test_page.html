@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Тестовая страница{% endblock %}
+
+{% block content %}
+<h1>Тестовая страница</h1>
+<p>Эта страница для тестирования работы нескольких меню одновременно.</p>
+
+<div style="display: flex; gap: 20px;">
+    <div>
+        <h4>Основное меню</h4>
+        {% load menu_tags %}
+        {% draw_menu 'main_menu' %}
+    </div>
+    <div>
+        <h4>Дополнительное меню</h4>
+        {% draw_menu 'footer_menu' %}
+    </div>
+</div>
+{% endblock %}

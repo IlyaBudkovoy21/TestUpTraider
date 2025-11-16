@@ -1,0 +1,31 @@
+<ul class="menu">
+    {% for item in menu_tree %}
+        <li class="{% if item.active %}active{% endif %} {% if item.expanded %}expanded{% endif %}">
+            <a href="{{ item.url }}" {% if item.active %}aria-current="page"{% endif %}>
+                {{ item.name }}
+            </a>
+            {% if item.children and item.expanded %}
+                <ul>
+                    {% for child in item.children %}
+                        <li class="{% if child.active %}active{% endif %} {% if child.expanded %}expanded{% endif %}">
+                            <a href="{{ child.url }}" {% if child.active %}aria-current="page"{% endif %}>
+                                {{ child.name }}
+                            </a>
+                            {% if child.children and child.expanded %}
+                                <ul>
+                                    {% for grandchild in child.children %}
+                                        <li class="{% if grandchild.active %}active{% endif %}">
+                                            <a href="{{ grandchild.url }}" {% if grandchild.active %}aria-current="page"{% endif %}>
+                                                {{ grandchild.name }}
+                                            </a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
