@@ -8,6 +8,15 @@ register = template.Library()
 
 @register.inclusion_tag('menu/menu.html', takes_context=True)
 def draw_menu(context, menu_name):
+    return _draw_menu(context, menu_name, 'menu/menu.html')
+
+
+@register.inclusion_tag('menu/footer_menu.html', takes_context=True)
+def draw_footer_menu(context, menu_name):
+    return _draw_menu(context, menu_name, 'menu/footer_menu.html')
+
+
+def _draw_menu(context, menu_name, template_name):
     request = context['request']
     current_url = request.path_info
 

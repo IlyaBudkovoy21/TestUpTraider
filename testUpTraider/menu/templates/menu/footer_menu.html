@@ -1,0 +1,9 @@
+<ul class="menu">
+    {% for item in menu_tree %}
+        <li class="{% if item.active %}active{% endif %}">
+            <a href="{{ item.url }}" {% if item.active %}aria-current="page"{% endif %}>
+                {{ item.name }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
